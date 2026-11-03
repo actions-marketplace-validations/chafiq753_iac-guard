@@ -104,7 +104,9 @@ def _load_json_file(path: Path) -> Any:
 
 def _version(binary: str, args: list[str]) -> str | None:
     try:
-        out = _run([binary, *args], timeout=60)
+        # Semgrep contacte semgrep.dev pour vérifier sa version : sans Internet,
+        # `semgrep --version` attend 60 s puis la version reste inconnue.
+        out = _run([binary, *args], timeout=60, env={"SEMGREP_ENABLE_VERSION_CHECK": "0"})
     except (OSError, subprocess.TimeoutExpired):
         return None
     text = (out.stdout or out.stderr).strip()

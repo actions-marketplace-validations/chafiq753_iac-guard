@@ -18,6 +18,10 @@ iac-guard runs **Gitleaks**, **Checkov** and **Semgrep** on your repository and 
 [GitHub Actions](#github-actions) ·
 [How it works](#how-it-works)
 
+<br><br>
+
+<img src="https://raw.githubusercontent.com/chafiq753/iac-guard/main/docs/iacguard-scan.png" alt="iacguard scan output: findings from Gitleaks, Checkov and Semgrep in one table, with a score and a BLOCKED verdict" width="820">
+
 </div>
 
 ---
